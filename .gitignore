@@ -6,4 +6,3 @@
 *.gz
 *.zip
 !pruebas/simulacion-*.txt
-!SEGURIDAD.txt

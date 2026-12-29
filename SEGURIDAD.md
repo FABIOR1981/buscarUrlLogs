@@ -1,12 +1,10 @@
-¿Es seguro usar el buscador con mis logs?
-=========================================
+# ¿Es seguro usar el buscador con mis logs?
 
 Es una buena pregunta para hacerse antes de abrir un log, porque ahí suele
 haber de todo: direcciones de servidores, usuarios y a veces contraseñas.
 
 
-Lo que hace
------------
+## Lo que hace
 
 La aplicación son tres archivos que se abren en el navegador. Cuando elegís un
 log, lo lee tu propia computadora, busca las direcciones y te muestra el
@@ -21,8 +19,7 @@ resultado. No hay un servidor atrás, ni una cuenta, ni nada que instalar.
   se ejecuta.
 
 
-Los datos sensibles
--------------------
+## Los datos sensibles
 
 En la pantalla y en el informe, las contraseñas, tokens, cookies, correos,
 cédulas y números de tarjeta aparecen como *** cuando la aplicación los
@@ -33,8 +30,7 @@ una frase o el nombre de una persona pueden quedar a la vista. Antes de mandar
 un informe, leelo.
 
 
-Lo que depende de vos
----------------------
+## Lo que depende de vos
 
 La aplicación no puede protegerte de lo que pasa fuera de ella:
 
@@ -48,8 +44,7 @@ La aplicación no puede protegerte de lo que pasa fuera de ella:
 - El log original sigue en tu disco. Borralo cuando ya no lo necesites.
 
 
-No hace falta que me creas
---------------------------
+## No hace falta que me creas
 
 Podés comprobarlo vos:
 
@@ -61,8 +56,7 @@ Podés comprobarlo vos:
    sin red.
 
 
-Lo que no te puedo prometer
----------------------------
+## Lo que no te puedo prometer
 
 Ningún programa es seguro en cualquier circunstancia. Si la computadora tiene
 un virus, o alguien modificó estos archivos, nada de lo anterior vale. Usá la
