@@ -56,6 +56,8 @@ Si el repositorio es público, no subir este cambio.
 
 ## Seguridad
 
+Explicado en palabras simples en [SEGURIDAD.txt](SEGURIDAD.txt).
+
 - Sin conexiones de red: la política de seguridad (CSP) de la página las bloquea.
 - No guarda datos: al recargar la página se pierden.
 - En pantalla y en el informe se ocultan con `***` contraseñas, tokens, cookies, correos, cédulas y tarjetas **con formatos reconocibles**. Revisar el informe antes de compartirlo.
@@ -79,3 +81,4 @@ No subir logs reales al repositorio. El `.gitignore` excluye las extensiones má
 | `estilos.css` | Diseño, incluido el del informe impreso |
 | `buscador.js` | Lectura de logs, detección e informe |
 | `pruebas/` | Logs simulados con datos ficticios |
+| `SEGURIDAD.txt` | Por qué es seguro usarla y qué cuidados tener |
