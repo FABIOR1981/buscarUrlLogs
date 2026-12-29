@@ -23,6 +23,14 @@ Para probar sin logs reales, usar los de la carpeta `pruebas/`.
 - Direcciones sin protocolo, como `servidor:puerto` o una IP mencionada en un mensaje de conexión.
 - Hosts que no se pudieron resolver (`UnknownHostException`).
 
+## Además
+
+- Primer y último fallo de cada URL, y la clase que hizo la llamada.
+- Respuestas lentas, desde 5 segundos (`UMBRAL_LENTO_MS` en `buscador.js`).
+- Problemas de base de datos, memoria, despliegue, hilos trabados y certificados vencidos.
+
+Las fechas reconocidas son `2026-12-28 08:00:00`, `28-Dec-2026 08:00:00`, `28/12/2026 08:00:00` y la hora sola.
+
 ## Resultados
 
 | Estado | Significado |

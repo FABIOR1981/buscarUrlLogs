@@ -1,17 +1,43 @@
 28-Dec-2026 07:59:50.001 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
 28-Dec-2026 07:59:51.200 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [8421] milliseconds
-28-Dec-2026 08:00:21.431 ERROR [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Error al invocar https://facturacion.example/ws/emitir
+28-Dec-2026 08:01:18.593 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:01:18.816 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 08:02:18.860 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 08:02:18.095 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 08:02:54.713 INFO [http-nio-8080-exec-8] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 08:04:21.062 INFO [http-nio-8080-exec-2] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 08:05:02.591 INFO [http-nio-8080-exec-11] uy.demo.ventas.LoggingOutInterceptor Outbound Message
+---------------------------
+ID: 1
+Address: https://ws.aduana.example/declaraciones
+Encoding: UTF-8
+Http-Method: POST
+Content-Type: text/xml
+Payload: <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>
+--------------------------------------
+Inbound Message
+----------------------------
+ID: 1
+Response-Code: 200
+28-Dec-2026 08:06:31.291 ERROR [http-nio-8080-exec-8] uy.demo.ventas.StockClient Llamando a http://stock.interno.test:8081/api/stock
+java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.Net.connect(Net.java:579)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
+	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+28-Dec-2026 08:07:22.355 ERROR [http-nio-8080-exec-11] uy.demo.ventas.ReporteService Fallo generando planilla
+java.lang.OutOfMemoryError: Java heap space
+28-Dec-2026 08:07:26.363 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:07:26.172 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 08:08:46.505 ERROR [http-nio-8080-exec-2] uy.demo.ventas.ClienteRest Error al invocar https://facturacion.example/ws/emitir
 java.net.ConnectException: Connection refused (Connection refused)
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
 	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 08:00:28.079 INFO [http-nio-8080-exec-11] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:00:28.782 INFO [http-nio-8080-exec-11] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 08:01:41.808 INFO [http-nio-8080-exec-10] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:01:41.896 INFO [http-nio-8080-exec-10] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:02:23.711 INFO [http-nio-8080-exec-6] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:03:09.508 ERROR [http-nio-8080-exec-10] uy.demo.ventas.BancoGateway POST https://banco.example/transferencias
+28-Dec-2026 08:08:55.786 INFO [http-nio-8080-exec-4] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 08:09:33.756 INFO [http-nio-8080-exec-3] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 08:10:06.400 ERROR [http-nio-8080-exec-7] uy.demo.ventas.BancoGateway POST https://banco.example/transferencias
 javax.net.ssl.SSLHandshakeException: PKIX path building failed
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
@@ -19,9 +45,11 @@ javax.net.ssl.SSLHandshakeException: PKIX path building failed
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
 Caused by: sun.security.validator.ValidatorException: PKIX path building failed
 	... 24 more
-28-Dec-2026 08:04:25.070 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:04:25.860 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:04:38.485 INFO [http-nio-8080-exec-5] uy.demo.ventas.LoggingOutInterceptor Outbound Message
+28-Dec-2026 08:11:11.170 INFO [http-nio-8080-exec-2] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:11:11.459 INFO [http-nio-8080-exec-2] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:12:04.284 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:12:04.904 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:12:23.884 INFO [http-nio-8080-exec-7] uy.demo.ventas.LoggingOutInterceptor Outbound Message
 ---------------------------
 ID: 1
 Address: https://ws.aduana.example/declaraciones
@@ -34,60 +62,69 @@ Inbound Message
 ----------------------------
 ID: 1
 Response-Code: 200
-28-Dec-2026 08:06:05.062 INFO [http-nio-8080-exec-2] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 08:06:46.591 INFO [http-nio-8080-exec-11] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:08:15.291 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:08:15.733 INFO [http-nio-8080-exec-8] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:09:06.355 INFO [http-nio-8080-exec-11] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:09:06.023 INFO [http-nio-8080-exec-11] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 08:10:07.172 INFO [http-nio-8080-exec-6] uy.demo.ventas.AppListener Procesando solicitud de listado
-28-Dec-2026 08:11:27.505 INFO [http-nio-8080-exec-2] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:11:27.060 INFO [http-nio-8080-exec-2] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:11:56.132 INFO [http-nio-8080-exec-5] uy.demo.ventas.AppListener Procesando solicitud de listado
-28-Dec-2026 08:12:29.400 INFO [http-nio-8080-exec-7] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
-28-Dec-2026 08:13:34.170 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:13:34.459 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 08:14:27.284 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:14:27.904 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:14:46.884 INFO [http-nio-8080-exec-7] uy.demo.ventas.AppListener Cache actualizada: 248 registros
-28-Dec-2026 08:15:58.723 INFO [http-nio-8080-exec-5] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 08:16:53.699 WARN [http-nio-8080-exec-6] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas 404 41ms
-28-Dec-2026 08:17:43.154 INFO [http-nio-8080-exec-4] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 08:17:55.154 INFO [http-nio-8080-exec-3] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:17:55.237 INFO [http-nio-8080-exec-3] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:19:21.012 ERROR [http-nio-8080-exec-4] uy.demo.ventas.StockClient Llamando a http://stock.interno.test:8081/api/stock
-java.net.SocketTimeoutException: Read timed out
-	at java.base/sun.nio.ch.Net.connect(Net.java:579)
-	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
-	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
-	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 08:20:25.186 INFO [http-nio-8080-exec-10] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:21:00.004 INFO [http-nio-8080-exec-5] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:21:00.149 INFO [http-nio-8080-exec-5] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:21:55.378 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:21:55.624 INFO [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:23:09.975 INFO [http-nio-8080-exec-6] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
-28-Dec-2026 08:23:27.879 INFO [http-nio-8080-exec-12] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:23:27.527 INFO [http-nio-8080-exec-12] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:24:48.692 INFO [http-nio-8080-exec-11] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:24:56.921 INFO [http-nio-8080-exec-8] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
-28-Dec-2026 08:26:25.401 INFO [http-nio-8080-exec-9] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:27:17.403 INFO [http-nio-8080-exec-7] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
-28-Dec-2026 08:27:32.649 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
-28-Dec-2026 08:28:25.195 ERROR [http-nio-8080-exec-1] uy.demo.ventas.ClienteRest Error al invocar https://facturacion.example/ws/emitir
+28-Dec-2026 08:13:35.723 INFO [http-nio-8080-exec-5] uy.demo.ventas.AppListener Cache actualizada: 248 registros
+28-Dec-2026 08:14:30.699 ERROR [http-nio-8080-exec-6] uy.demo.ventas.FirmaClient Error al invocar https://firma.proveedor.example/sign
+javax.net.ssl.SSLHandshakeException: PKIX path validation failed
+Caused by: java.security.cert.CertificateExpiredException: NotAfter: Sun Nov 30 2026
+28-Dec-2026 08:15:20.154 INFO [http-nio-8080-exec-4] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:15:32.154 INFO [http-nio-8080-exec-3] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 08:16:03.238 INFO [http-nio-8080-exec-11] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:16:06.851 ERROR [http-nio-8080-exec-8] uy.demo.ventas.Despliegue Context [/legajos] startup failed due to previous errors
+28-Dec-2026 08:17:23.269 INFO [http-nio-8080-exec-3] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:17:23.288 INFO [http-nio-8080-exec-3] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 08:17:25.429 WARN [http-nio-8080-exec-3] uy.demo.ventas.StuckThreadDetectionValve Thread http-nio-8080-exec-4 may be stuck
+28-Dec-2026 08:18:35.624 ERROR [http-nio-8080-exec-6] uy.demo.ventas.ClienteRest Error al invocar https://facturacion.example/ws/emitir
 java.net.ConnectException: Connection refused (Connection refused)
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
 	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 08:28:35.451 INFO [http-nio-8080-exec-4] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:28:57.348 INFO [http-nio-8080-exec-2] uy.demo.ventas.AppListener Cache actualizada: 248 registros
-28-Dec-2026 08:30:15.104 INFO [http-nio-8080-exec-1] uy.demo.ventas.AppListener Cache actualizada: 248 registros
-28-Dec-2026 08:30:17.154 INFO [http-nio-8080-exec-10] uy.demo.ventas.AppListener Cache actualizada: 248 registros
-28-Dec-2026 08:31:27.971 INFO [http-nio-8080-exec-2] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:32:15.026 INFO [http-nio-8080-exec-10] uy.demo.ventas.AppListener Procesando solicitud de listado
-28-Dec-2026 08:32:26.628 INFO [http-nio-8080-exec-4] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
-28-Dec-2026 08:33:16.649 ERROR [http-nio-8080-exec-3] uy.demo.ventas.BancoGateway POST https://banco.example/transferencias
+28-Dec-2026 08:19:49.975 INFO [http-nio-8080-exec-6] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:20:07.879 ERROR [http-nio-8080-exec-12] uy.demo.ventas.FirmaClient Error al invocar https://firma.proveedor.example/sign
+javax.net.ssl.SSLHandshakeException: PKIX path validation failed
+Caused by: java.security.cert.CertificateExpiredException: NotAfter: Sun Nov 30 2026
+28-Dec-2026 08:21:14.670 INFO [http-nio-8080-exec-10] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:21:14.692 INFO [http-nio-8080-exec-10] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 08:21:22.921 INFO [http-nio-8080-exec-8] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 08:22:51.401 INFO [http-nio-8080-exec-9] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
+28-Dec-2026 08:23:43.403 INFO [http-nio-8080-exec-7] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 08:23:58.649 ERROR [http-nio-8080-exec-8] uy.demo.ventas.ReporteService Fallo generando planilla
+java.lang.OutOfMemoryError: Java heap space
+28-Dec-2026 08:24:51.195 INFO [http-nio-8080-exec-1] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 8450ms
+28-Dec-2026 08:25:01.451 INFO [http-nio-8080-exec-4] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
+28-Dec-2026 08:25:23.348 WARN [http-nio-8080-exec-2] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas 404 41ms
+28-Dec-2026 08:26:41.104 INFO [http-nio-8080-exec-1] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:26:41.000 INFO [http-nio-8080-exec-1] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:27:55.549 INFO [http-nio-8080-exec-3] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 08:27:55.103 INFO [http-nio-8080-exec-3] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 08:28:43.026 INFO [http-nio-8080-exec-10] uy.demo.ventas.AppListener Cache actualizada: 248 registros
+28-Dec-2026 08:28:54.628 ERROR [http-nio-8080-exec-4] uy.demo.ventas.Despliegue Context [/legajos] startup failed due to previous errors
+28-Dec-2026 08:29:44.649 INFO [http-nio-8080-exec-3] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 08:30:18.616 INFO [http-nio-8080-exec-6] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:30:18.372 INFO [http-nio-8080-exec-6] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:31:20.118 INFO [http-nio-8080-exec-2] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 08:32:24.491 INFO [http-nio-8080-exec-8] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 08:33:27.087 ERROR [http-nio-8080-exec-5] uy.demo.ventas.StockClient Llamando a http://stock.interno.test:8081/api/stock
+java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.Net.connect(Net.java:579)
+	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
+	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+28-Dec-2026 08:33:47.767 INFO [http-nio-8080-exec-2] uy.demo.ventas.AppListener Procesando solicitud de listado
+28-Dec-2026 08:34:32.271 INFO [http-nio-8080-exec-12] uy.demo.ventas.LoggingOutInterceptor Outbound Message
+---------------------------
+ID: 1
+Address: https://ws.aduana.example/declaraciones
+Encoding: UTF-8
+Http-Method: POST
+Content-Type: text/xml
+Payload: <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>
+--------------------------------------
+Inbound Message
+----------------------------
+ID: 1
+Response-Code: 200
+28-Dec-2026 08:35:35.165 ERROR [http-nio-8080-exec-12] uy.demo.ventas.BancoGateway POST https://banco.example/transferencias
 javax.net.ssl.SSLHandshakeException: PKIX path building failed
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
@@ -95,98 +132,83 @@ javax.net.ssl.SSLHandshakeException: PKIX path building failed
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
 Caused by: sun.security.validator.ValidatorException: PKIX path building failed
 	... 24 more
-28-Dec-2026 08:33:50.616 INFO [http-nio-8080-exec-6] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:34:38.125 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Procesando solicitud de listado
-28-Dec-2026 08:34:54.477 INFO [http-nio-8080-exec-8] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:35:57.319 INFO [http-nio-8080-exec-8] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:36:09.104 INFO [http-nio-8080-exec-3] uy.demo.ventas.LoggingOutInterceptor Outbound Message
----------------------------
-ID: 1
-Address: https://ws.aduana.example/declaraciones
-Encoding: UTF-8
-Http-Method: POST
-Content-Type: text/xml
-Payload: <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>
---------------------------------------
-Inbound Message
-----------------------------
-ID: 1
-Response-Code: 200
-28-Dec-2026 08:36:54.271 INFO [http-nio-8080-exec-12] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 08:37:57.165 INFO [http-nio-8080-exec-12] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
-28-Dec-2026 08:39:05.210 ERROR [http-nio-8080-exec-1] uy.demo.ventas.GeoService No se pudo conectar a https://mapas.proveedor.example/geocode
+28-Dec-2026 08:36:43.210 INFO [http-nio-8080-exec-1] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 08:37:52.150 INFO [http-nio-8080-exec-6] uy.demo.ventas.AppListener Procesando solicitud de listado
+28-Dec-2026 08:39:22.936 INFO [http-nio-8080-exec-9] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:39:22.027 INFO [http-nio-8080-exec-9] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 08:40:31.658 ERROR [http-nio-8080-exec-5] uy.demo.ventas.PedidoDao No se pudo obtener conexion a la base
+java.sql.SQLException: ORA-12541: TNS:no listener
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:419)
+28-Dec-2026 08:40:44.865 INFO [http-nio-8080-exec-12] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:40:44.267 INFO [http-nio-8080-exec-12] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:41:52.930 WARN [http-nio-8080-exec-6] uy.demo.ventas.ReportesClient GET http://reportes.interno.test/api/resumen 503 30012ms
+28-Dec-2026 08:42:15.790 INFO [http-nio-8080-exec-6] uy.demo.ventas.AppListener Cache actualizada: 248 registros
+28-Dec-2026 08:42:45.554 INFO [http-nio-8080-exec-9] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 08:43:51.651 WARN [http-nio-8080-exec-6] uy.demo.ventas.ReportesClient GET http://reportes.interno.test/api/resumen 503 30012ms
+28-Dec-2026 08:44:21.830 INFO [http-nio-8080-exec-10] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 08:44:47.837 INFO [http-nio-8080-exec-4] uy.demo.ventas.AppListener Procesando solicitud de listado
+28-Dec-2026 08:45:40.822 INFO [http-nio-8080-exec-12] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 08:45:40.232 INFO [http-nio-8080-exec-12] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 08:46:07.504 INFO [http-nio-8080-exec-9] uy.demo.ventas.AppListener Cache actualizada: 248 registros
+28-Dec-2026 08:46:54.029 INFO [http-nio-8080-exec-12] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:46:59.483 INFO [http-nio-8080-exec-5] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
+28-Dec-2026 08:47:34.709 INFO [http-nio-8080-exec-4] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:48:53.457 INFO [http-nio-8080-exec-6] uy.demo.ventas.MailSender Connected to smtp://correo.interno.test:25
+28-Dec-2026 08:49:39.082 INFO [http-nio-8080-exec-6] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 08:50:09.232 INFO [http-nio-8080-exec-2] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
+28-Dec-2026 08:50:09.481 INFO [http-nio-8080-exec-2] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
+28-Dec-2026 08:50:36.209 ERROR [http-nio-8080-exec-6] uy.demo.ventas.LegajoClient Consultando http://192.168.20.14:8180/legajos/api/licencias
+java.io.IOException: Server returned HTTP response code: 401 for URL: http://192.168.20.14:8180/legajos/api/licencias
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1997)
+28-Dec-2026 08:51:39.921 INFO [http-nio-8080-exec-10] uy.demo.ventas.AppListener Procesando solicitud de listado
+28-Dec-2026 08:52:59.490 INFO [http-nio-8080-exec-1] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
+28-Dec-2026 08:54:24.818 ERROR [http-nio-8080-exec-6] uy.demo.ventas.PedidoDao No se pudo obtener conexion a la base
+java.sql.SQLException: ORA-12541: TNS:no listener
+	at oracle.jdbc.driver.T4CConnection.logon(T4CConnection.java:419)
+28-Dec-2026 08:55:48.854 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 08:55:48.676 INFO [http-nio-8080-exec-2] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 08:56:05.801 INFO [http-nio-8080-exec-7] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 08:56:32.910 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Cache actualizada: 248 registros
+28-Dec-2026 08:56:56.808 ERROR [http-nio-8080-exec-7] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/FacturasService
+28-Dec-2026 08:56:56.651 ERROR [http-nio-8080-exec-7] uy.demo.ventas.CrmClient Respuesta HTTP 500 recibida
+javax.xml.ws.soap.SOAPFaultException: Cliente inexistente
+	at com.sun.xml.ws.fault.SOAP11Fault.getProtocolException(SOAP11Fault.java:197)
+28-Dec-2026 08:57:40.820 INFO [http-nio-8080-exec-2] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 8450ms
+28-Dec-2026 08:58:32.411 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
+28-Dec-2026 08:58:44.162 INFO [http-nio-8080-exec-12] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 08:59:07.028 INFO [http-nio-8080-exec-3] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
+28-Dec-2026 08:59:07.154 INFO [http-nio-8080-exec-3] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
+28-Dec-2026 09:00:24.825 WARN [http-nio-8080-exec-8] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas 404 41ms
+28-Dec-2026 09:01:49.626 ERROR [http-nio-8080-exec-3] uy.demo.ventas.LegajoClient Consultando http://192.168.20.14:8180/legajos/api/licencias
+java.io.IOException: Server returned HTTP response code: 401 for URL: http://192.168.20.14:8180/legajos/api/licencias
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1997)
+28-Dec-2026 09:03:07.673 INFO [http-nio-8080-exec-8] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 09:03:53.561 INFO [http-nio-8080-exec-3] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 09:03:53.561 INFO [http-nio-8080-exec-3] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 09:04:11.014 INFO [http-nio-8080-exec-1] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 09:05:36.539 ERROR [http-nio-8080-exec-2] uy.demo.ventas.GeoService No se pudo conectar a https://mapas.proveedor.example/geocode
 java.net.UnknownHostException: mapas.proveedor.example
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
 	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 08:40:14.150 ERROR [http-nio-8080-exec-6] uy.demo.ventas.LegajoClient Consultando http://192.168.20.14:8180/legajos/api/licencias
-java.io.IOException: Server returned HTTP response code: 401 for URL: http://192.168.20.14:8180/legajos/api/licencias
-	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1997)
-28-Dec-2026 08:41:44.936 INFO [http-nio-8080-exec-9] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
-28-Dec-2026 08:41:49.305 INFO [http-nio-8080-exec-9] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
-28-Dec-2026 08:43:13.712 WARN [http-nio-8080-exec-2] uy.demo.ventas.ReportesClient GET http://reportes.interno.test/api/resumen 503 30012ms
-28-Dec-2026 08:43:48.375 ERROR [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/FacturasService
-28-Dec-2026 08:43:48.930 ERROR [http-nio-8080-exec-9] uy.demo.ventas.CrmClient Respuesta HTTP 500 recibida
+28-Dec-2026 09:05:55.892 INFO [http-nio-8080-exec-7] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
+28-Dec-2026 09:06:21.028 WARN [http-nio-8080-exec-4] uy.demo.ventas.StuckThreadDetectionValve Thread http-nio-8080-exec-4 may be stuck
+28-Dec-2026 09:06:55.299 INFO [http-nio-8080-exec-4] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 09:08:01.782 INFO [http-nio-8080-exec-4] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
+28-Dec-2026 09:08:01.600 INFO [http-nio-8080-exec-4] uy.demo.ventas.AuthClient status=201
+28-Dec-2026 09:08:44.557 ERROR [http-nio-8080-exec-5] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/FacturasService
+28-Dec-2026 09:08:44.429 ERROR [http-nio-8080-exec-5] uy.demo.ventas.CrmClient Respuesta HTTP 500 recibida
 javax.xml.ws.soap.SOAPFaultException: Cliente inexistente
 	at com.sun.xml.ws.fault.SOAP11Fault.getProtocolException(SOAP11Fault.java:197)
-28-Dec-2026 08:44:11.790 INFO [http-nio-8080-exec-6] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/ClientesService?wsdl
-28-Dec-2026 08:44:11.228 INFO [http-nio-8080-exec-6] uy.demo.ventas.CrmClient Respuesta HTTP 200 recibida
-28-Dec-2026 08:45:21.797 ERROR [http-nio-8080-exec-9] uy.demo.ventas.StockClient Llamando a http://stock.interno.test:8081/api/stock
-java.net.SocketTimeoutException: Read timed out
-	at java.base/sun.nio.ch.Net.connect(Net.java:579)
-	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
-	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
-	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 08:46:27.651 INFO [http-nio-8080-exec-6] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:46:27.228 INFO [http-nio-8080-exec-6] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:47:47.825 INFO [http-nio-8080-exec-4] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 08:48:19.757 INFO [http-nio-8080-exec-7] uy.demo.ventas.AppListener Usuario autenticado, sesion creada
-28-Dec-2026 08:48:50.530 INFO [http-nio-8080-exec-4] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:48:50.504 INFO [http-nio-8080-exec-4] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 08:49:37.029 WARN [http-nio-8080-exec-12] uy.demo.ventas.ReportesClient GET http://reportes.interno.test/api/resumen 503 30012ms
-28-Dec-2026 08:49:42.483 INFO [http-nio-8080-exec-5] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 08:50:17.709 ERROR [http-nio-8080-exec-4] uy.demo.ventas.CrmClient Invocando WS SOAP http://srv-crm:8080/ws/FacturasService
-28-Dec-2026 08:50:17.619 ERROR [http-nio-8080-exec-4] uy.demo.ventas.CrmClient Respuesta HTTP 500 recibida
-javax.xml.ws.soap.SOAPFaultException: Cliente inexistente
-	at com.sun.xml.ws.fault.SOAP11Fault.getProtocolException(SOAP11Fault.java:197)
-28-Dec-2026 08:51:03.827 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Cache actualizada: 248 registros
-28-Dec-2026 08:51:49.082 INFO [http-nio-8080-exec-6] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 08:52:19.232 INFO [http-nio-8080-exec-2] uy.demo.ventas.ClienteRest Conectando a https://api.pagos.example/v2/cobros
-28-Dec-2026 08:52:19.481 INFO [http-nio-8080-exec-2] uy.demo.ventas.ClienteRest Respuesta HTTP/1.1 200 OK en 184 ms
-28-Dec-2026 08:52:46.209 WARN [http-nio-8080-exec-6] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas 404 41ms
-28-Dec-2026 08:53:49.921 ERROR [http-nio-8080-exec-10] uy.demo.ventas.LegajoClient Consultando http://192.168.20.14:8180/legajos/api/licencias
-java.io.IOException: Server returned HTTP response code: 401 for URL: http://192.168.20.14:8180/legajos/api/licencias
-	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1997)
-28-Dec-2026 08:55:09.490 INFO [http-nio-8080-exec-1] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 08:56:34.818 INFO [http-nio-8080-exec-6] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:56:34.658 INFO [http-nio-8080-exec-6] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 08:56:46.122 INFO [http-nio-8080-exec-11] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 08:57:37.768 INFO [http-nio-8080-exec-12] uy.demo.ventas.LoggingOutInterceptor Outbound Message
----------------------------
-ID: 1
-Address: https://ws.aduana.example/declaraciones
-Encoding: UTF-8
-Http-Method: POST
-Content-Type: text/xml
-Payload: <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body/></soap:Envelope>
---------------------------------------
-Inbound Message
-----------------------------
-ID: 1
-Response-Code: 200
-28-Dec-2026 08:58:04.910 INFO [http-nio-8080-exec-8] uy.demo.ventas.CotizacionClient GET https://api.cotizaciones.example/v1/monedas 200 310ms
-28-Dec-2026 08:58:28.808 INFO [http-nio-8080-exec-7] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 08:59:51.088 INFO [http-nio-8080-exec-6] uy.demo.ventas.AuthClient POST https://sso.empresa.test/oauth/token
-28-Dec-2026 08:59:51.820 INFO [http-nio-8080-exec-6] uy.demo.ventas.AuthClient status=201
-28-Dec-2026 09:00:43.411 INFO [http-nio-8080-exec-8] uy.demo.ventas.AppListener Procesando solicitud de listado
-28-Dec-2026 09:00:55.162 INFO [http-nio-8080-exec-12] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
-28-Dec-2026 09:01:18.028 INFO [http-nio-8080-exec-3] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
-28-Dec-2026 09:01:39.926 ERROR [http-nio-8080-exec-10] uy.demo.ventas.GeoService No se pudo conectar a https://mapas.proveedor.example/geocode
+28-Dec-2026 09:09:02.931 INFO [http-nio-8080-exec-1] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 09:09:49.678 INFO [http-nio-8080-exec-8] uy.demo.ventas.LegajoClient GET http://192.168.20.14:8180/legajos/api/empleados 200 58ms
+28-Dec-2026 09:11:05.430 INFO [http-nio-8080-exec-9] uy.demo.ventas.AppListener Procesando solicitud de listado
+28-Dec-2026 09:12:11.544 ERROR [http-nio-8080-exec-3] uy.demo.ventas.GeoService No se pudo conectar a https://mapas.proveedor.example/geocode
 java.net.UnknownHostException: mapas.proveedor.example
 	at java.base/sun.nio.ch.Net.connect(Net.java:579)
 	at org.apache.http.impl.conn.DefaultHttpClientConnectionOperator.connect(DefaultHttpClientConnectionOperator.java:142)
 	at uy.demo.integracion.ClienteRest.enviar(ClienteRest.java:88)
 	at javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
-28-Dec-2026 09:02:40.149 INFO [http-nio-8080-exec-11] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
-28-Dec-2026 09:04:00.485 INFO [http-nio-8080-exec-10] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
+28-Dec-2026 09:12:32.522 INFO [http-nio-8080-exec-9] uy.demo.ventas.PoolConexiones Connection established: jdbc:postgresql://10.10.0.15:5432/ventas
+28-Dec-2026 09:12:36.795 INFO [http-nio-8080-exec-8] uy.demo.ventas.PadronService GET https://servicios.padron.test/personas?doc=00000000 200 92ms
