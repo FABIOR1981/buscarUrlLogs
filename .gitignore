@@ -1,0 +1,8 @@
+# Los logs reales y los informes no deben subirse al repositorio
+*.log
+*.log.*
+*.txt
+*.pdf
+*.gz
+*.zip
+!pruebas/simulacion-*.txt

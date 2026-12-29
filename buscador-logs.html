@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Buscador de logs</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div>
+    <span>
+      <h1>Buscador de logs</h1>
+      <p>A qué direcciones intentó conectarse tu aplicación, y si lo logró</p>
+    </span>
+    <span class="local">🔒 Todo se procesa en tu equipo</span>
+  </div>
+</header>
+
+<main>
+  <section>
+    <label id="zona">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+      <span id="etiqueta">Arrastrá acá los logs, o hacé clic para elegirlos</span>
+      <input id="archivos" type="file" multiple hidden>
+    </label>
+    <div class="acciones">
+      <button id="urls">Buscar URLs</button>
+      <button id="informar" class="sec" disabled>Informe PDF</button>
+    </div>
+  </section>
+
+  <section id="resumen" hidden></section>
+  <section id="resultados" hidden></section>
+</main>
+
+<article id="informe"></article>
+
+<script src="buscador.js"></script>
+</body>
+</html>
